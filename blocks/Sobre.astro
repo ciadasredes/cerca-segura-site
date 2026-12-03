@@ -1,0 +1,43 @@
+---
+interface Props {
+  image?: string;
+  badge?: string;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  benefits?: string[];
+  cta?: { label: string; href: string };
+}
+const { image, badge, eyebrow, title, lead, benefits = [], cta } = Astro.props;
+---
+<section class="section">
+  <div class="container-x grid gap-10 lg:grid-cols-2 items-center">
+    <div class="relative">
+      {image && (
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          class="w-full rounded-2xl object-cover aspect-[4/3]"
+        />
+      )}
+      {badge && <span class="eyebrow mt-4 inline-block">{badge}</span>}
+    </div>
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2 class="text-3xl md:text-4xl">{title}</h2>
+      {lead && <p class="mt-4 text-ink-muted whitespace-pre-line">{lead}</p>}
+      {benefits.length > 0 && (
+        <ul class="mt-6 space-y-2 text-ink-muted">
+          {benefits.map((b) => <li>• {b}</li>)}
+        </ul>
+      )}
+      {cta && (
+        <div class="mt-6">
+          <a href={cta.href} class="btn-accent">{cta.label}</a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

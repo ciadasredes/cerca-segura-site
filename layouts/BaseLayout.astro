@@ -1,0 +1,306 @@
+
+---
+import '../styles/global.css';
+import ThemeStyle from '../components/ThemeStyle.astro';
+import Header from '../components/layout/Header.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: string;
+}
+
+const { title, description = '', ogType = 'website' } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const canonical = Astro.site
+  ? new URL(pathname, Astro.site).href
+  : pathname;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ThemeStyle />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header overlay={true} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="flora-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo-link" aria-label="Cerca Segura - Página inicial">
+              <img
+                src="/images/logo.png"
+                alt="Cerca Segura"
+                class="footer-logo-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+              />
+              <span class="footer-logo" style="display: none;">Cerca Segura™</span>
+            </a>
+            <p class="footer-quote">
+              "Segurança, durabilidade e estética impecável para proteger o que você mais ama."
+            </p>
+            <a href="/#contato" class="footer-cta-pill">
+              <span class="footer-dot" aria-hidden="true"></span>
+              Solicitar orçamento em SP
+            </a>
+          </div>
+
+          <div class="footer-links-grid">
+            <div class="footer-column">
+              <h4>Navegação</h4>
+              <a href="/sobre">Sobre</a>
+              <a href="/servicos">Serviços</a>
+              <a href="/#galeria">Galeria</a>
+            </div>
+            <div class="footer-column">
+              <h4>Soluções</h4>
+              <a href="/acesso-entre-modulos">Acesso entre os módulos</a>
+              <a href="/cerca-com-portao">Cerca com portão</a>
+              <a href="/#contato">Residencial</a>
+              <a href="/#contato">Condomínios</a>
+              <a href="/#contato">Sob Medida</a>
+            </div>
+            <div class="footer-column">
+              <h4>Contato</h4>
+              <a href="/#contato">Orçamento Rápido</a>
+              <a href="/#contato">Suporte</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>Cerca Segura © 2026. Todos os direitos reservados.</p>
+          <div class="footer-legal">
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Termos de Uso</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --accent: #38bdf8;
+    --accent-deep: #0284c7;
+    --ink: #18181b;
+    --muted: #52525b;
+    --surface: #ffffff;
+    --surface-soft: #fafaf8;
+    --border: rgba(24, 24, 27, 0.16);
+  }
+
+  html {
+    scroll-padding-top: 130px;
+    background-color: #fafaf8;
+  }
+
+  body {
+    background-color: #fafaf8;
+    color: #18181b;
+    margin: 0;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    background-color: #fafaf8;
+  }
+
+  main > section:first-child:not(.cs-photo-hero) {
+    padding-top: 190px;
+  }
+
+  @media (min-width: 860px) {
+    main > section:first-child:not(.cs-photo-hero) {
+      padding-top: 220px;
+    }
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid #27272a;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  main :is(article, .card, .servico-card, .galeria-item, .depoimento-card):not(.cs-card) {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px -10px rgba(24, 24, 27, 0.08);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+  }
+
+  main :is(article, .card, .servico-card, .galeria-item, .depoimento-card):not(.cs-card):hover {
+    transform: translateY(-2px);
+    border-color: rgba(24, 24, 27, 0.32);
+    box-shadow: 0 8px 18px -14px rgba(24, 24, 27, 0.1);
+  }
+
+  main :is(.btn, .button, [class*="cta"]):not(.cs-btn-gold):not(.cs-btn-blue-outline) {
+    border-radius: 999px;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  main :is(.btn, .button, [class*="cta"]):not(.cs-btn-gold):not(.cs-btn-blue-outline):hover {
+    transform: translateY(-1px);
+  }
+</style>
+
+<style>
+  .flora-footer {
+    position: relative;
+    background-color: #092342;
+    color: #cbd5e1;
+    padding: 84px 24px 40px 24px;
+    font-family: var(--font-body);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-brand {
+    max-width: 340px;
+  }
+
+  .footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo-img {
+    height: 60px;
+    width: auto;
+    max-width: 280px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display) !important;
+    font-size: 38px;
+    color: #ffffff;
+    font-weight: 400;
+    display: inline-block;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-quote {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 20px 0;
+    font-style: italic;
+  }
+
+  .footer-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .footer-cta-pill:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+
+  .footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #38bdf8;
+  }
+
+  .footer-links-grid {
+    display: flex;
+    gap: 64px;
+    flex-wrap: wrap;
+  }
+
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-column h4 {
+    font-family: var(--font-body) !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+  }
+
+  .footer-column a {
+    font-size: 14px;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .footer-column a:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+</style>
