@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "label": "Home",
+      "href": "/",
+      "showCategories": false
+    },
+    {
+      "label": "Cerca com Portão",
+      "href": "/cerca-com-portao",
+      "showCategories": false
+    },
+    {
+      "label": "Acesso entre Módulos",
+      "href": "/acesso-entre-modulos",
+      "showCategories": false
+    },
+    {
+      "label": "Sobre",
+      "href": "/sobre",
+      "showCategories": false
+    },
+    {
+      "label": "Contato",
+      "href": "/contato",
+      "showCategories": false
+    }
+  ]
+}

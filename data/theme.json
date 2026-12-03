@@ -1,0 +1,10 @@
+{
+  "preset": "hidraulica",
+  "overrides": {
+    "colors": {
+      "primary": "#042B3C",
+      "accent-strong": "#D3B069",
+      "accent": "#D3B069"
+    }
+  }
+}

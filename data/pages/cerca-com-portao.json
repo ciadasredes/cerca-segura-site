@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Cerca com Portão — Acesso Prático para Piscina | Cerca Segura",
+    "description": "Conheça a cerca de proteção para piscina com portão de segurança e fechamento prático em São Paulo e Grande SP."
+  },
+  "blocks": [
+    {
+      "type": "comoFunciona",
+      "props": {
+        "eyebrow": "Como funciona",
+        "title": "Acesso cotidiano sem desmontar módulos",
+        "steps": [
+          {
+            "n": "01",
+            "title": "Posicionamento estratégico do portão",
+            "text": "Definimos o ponto exato de passagem entre a casa, o jardim ou o deck e a piscina para facilitar a circulação diária."
+          },
+          {
+            "n": "02",
+            "title": "Abertura prática e travamento seguro",
+            "text": "Permite entrar e sair com comodidade no dia a dia, mantendo o fechamento firme ao retornar o portão."
+          },
+          {
+            "n": "03",
+            "title": "Integração ao perímetro da cerca",
+            "text": "Alinhado aos demais módulos para preservar a continuidade visual e a estabilidade da estrutura."
+          }
+        ]
+      }
+    },
+    {
+      "type": "porqueEscolher",
+      "props": {
+        "eyebrow": "Indicação",
+        "title": "Quando a cerca com portão faz mais sentido",
+        "image": "/images/portao-cerca-para-piscina.png",
+        "features": [
+          {
+            "title": "Rotina frequente na área da piscina",
+            "text": "Indicado para famílias com crianças ou pets que acessam o deck ou a borda da piscina várias vezes ao dia."
+          },
+          {
+            "title": "Comodidade no uso contínuo",
+            "text": "Evita soltar junções de módulos sempre que alguém precisa atravessar o perímetro."
+          },
+          {
+            "title": "Projeto sob medida em São Paulo e região",
+            "text": "Avaliação do espaço de abertura, tipo de piso e alinhamento técnico feita na medição."
+          }
+        ]
+      }
+    },
+    {
+      "type": "sobre",
+      "props": {
+        "eyebrow": "Opção 01 — Trava simples",
+        "title": "Portão com trava simples: direto ao ponto no dia a dia",
+        "badge": "Foto — Trava simples",
+        "lead": "Olha só: o portão com trava simples é aquele modelo prático do dia a dia, fácil de abrir e fechar quando você circula pela área da piscina.\n\nEle funciona muito bem em rotinas mais tranquilas com adultos. O único cuidado importante é sempre conferir se a trava encaixou direitinho toda vez que você passar.",
+        "image": "/images/cerca-portao-fecho-normal.jpg",
+        "benefits": [
+          "Acionamento mecânico direto e simples na rotina",
+          "Indicado para quem busca praticidade em áreas de circulação mais tranquila",
+          "Requer atenção para conferir o encaixe da trava a cada passagem"
+        ],
+        "cta": {
+          "label": "Solicitar orçamento com trava simples",
+          "href": "#contato"
+        }
+      }
+    },
+    {
+      "type": "sobre",
+      "props": {
+        "eyebrow": "Opção 02 — Trava magnética",
+        "title": "Portão com trava magnética: mais tranquilidade ao fechar",
+        "badge": "Foto — Trava magnética",
+        "lead": "Já o portão com trava magnética traz mais tranquilidade na rotina do dia a dia. Quando o portão encosta, o sistema magnético ajuda a manter o fechamento firme, reduzindo a chance de alguém sair com pressa e deixar a passagem entreaberta.\n\nÉ uma escolha muito procurada em casas com crianças pequenas ou quando várias pessoas circulam pela área da piscina.",
+        "image": "/images/cerca-com-portao-trava-magnetica.jpg",
+        "benefits": [
+          "Fechamento magnético que reforça a firmeza ao encostar o portão",
+          "Ótima opção para casas com crianças pequenas ou maior fluxo de pessoas",
+          "Exige bom alinhamento da estrutura para o fechamento funcionar bem"
+        ],
+        "cta": {
+          "label": "Solicitar orçamento com trava magnética",
+          "href": "#contato"
+        }
+      }
+    },
+    {
+      "type": "ctaContato",
+      "props": {
+        "eyebrow": "Atendimento sob medida",
+        "title": "Peça uma proposta com portão para sua área",
+        "services": [
+          "Cerca com portão — Trava simples",
+          "Cerca com portão — Trava magnética",
+          "Cerca removível para piscina",
+          "Medição em São Paulo e Grande SP"
+        ]
+      }
+    }
+  ]
+}
+
