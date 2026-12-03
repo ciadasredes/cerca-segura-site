@@ -62,8 +62,10 @@ const metricas = [
   <div class="cs-home" id="topo">
     <section class="page-hero">
       <img
-        src="/banner-cerca-segura.jpg"
+        src="/banner-cerca-segura.webp"
         alt="Cerca de proteção instalada ao redor de piscina em área externa"
+        width="1600"
+        height="900"
         class="page-hero-bg"
         fetchpriority="high"
         loading="eager"
@@ -105,8 +107,10 @@ const metricas = [
 
         <div class="page-media-frame">
           <img
-            src="/images/cerca-para-piscina-em-sp.jpg"
+            src="/images/cerca-para-piscina-em-sp.webp"
             alt="Cerca para piscina instalada com acabamento discreto e seguro"
+            width="1200"
+            height="900"
             loading="eager"
             decoding="async"
             class="page-photo"
@@ -135,8 +139,10 @@ const metricas = [
 
           <div class="page-produto-quadro">
             <img
-              src="/images/cerca-removivel-para-piscina.png"
+              src="/images/cerca-removivel-para-piscina.webp"
               alt="Cerca de piscina preta instalada ao redor da área de lazer"
+              width="900"
+              height="675"
               loading="lazy"
               decoding="async"
               class="page-produto-img"
@@ -176,8 +182,6 @@ const metricas = [
 </BaseLayout>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
-
   .cs-home {
     --bg: #fafaf8;
     --surface: #ffffff;
@@ -207,7 +211,7 @@ const metricas = [
   }
 
   .page-kicker {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.18em;
@@ -222,7 +226,7 @@ const metricas = [
   }
 
   .page-h2 {
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: var(--font-display, 'Instrument Serif', Georgia, serif);
     font-size: clamp(34px, 4.2vw, 50px);
     font-weight: 400;
     line-height: 1.06;
@@ -277,7 +281,7 @@ const metricas = [
   }
 
   .page-hero-title {
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: var(--font-display, 'Instrument Serif', Georgia, serif);
     font-size: clamp(42px, 5.5vw, 66px);
     font-weight: 400;
     line-height: 1.03;
@@ -288,12 +292,12 @@ const metricas = [
   }
 
   .page-hero-title em {
-    font-style: italic;
+    font-style: normal;
     color: #e0f2fe;
   }
 
   .page-hero-sub {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 15px;
     line-height: 1.7;
     color: #ffffff;
@@ -315,7 +319,7 @@ const metricas = [
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 13.5px;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -361,7 +365,7 @@ const metricas = [
   }
 
   .page-lead {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 15px;
     line-height: 1.72;
     color: var(--muted);
@@ -378,7 +382,7 @@ const metricas = [
 
   .page-link {
     display: inline-block;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 13.5px;
     font-weight: 500;
     color: var(--ink);
@@ -463,7 +467,7 @@ const metricas = [
 
   .page-feat-num {
     display: block;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -472,7 +476,7 @@ const metricas = [
   }
 
   .page-feat-item h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 14.5px;
     font-weight: 600;
     color: var(--ink);
@@ -480,7 +484,7 @@ const metricas = [
   }
 
   .page-feat-item p {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 13.5px;
     line-height: 1.62;
     color: var(--muted);
@@ -504,7 +508,7 @@ const metricas = [
   }
 
   .page-metric-num {
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: var(--font-display, 'Instrument Serif', Georgia, serif);
     font-size: clamp(40px, 4.6vw, 54px);
     font-weight: 400;
     line-height: 1;
@@ -513,7 +517,7 @@ const metricas = [
   }
 
   .page-metric-label {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body, 'Inter', sans-serif);
     font-size: 13px;
     color: var(--muted);
     margin: 0;
