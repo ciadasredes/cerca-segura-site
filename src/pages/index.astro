@@ -1,0 +1,566 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from '../blocks/BlockRenderer.astro';
+import pageData from '../data/page.json';
+import siteData from '../data/siteConfig.json';
+import type { Block } from '../blocks/types';
+
+const hiddenTypes = new Set(['hero', 'numeros', 'menu', 'navbar', 'header']);
+const blocks = ((pageData?.blocks ?? []) as Block[]).filter((b) => !hiddenTypes.has(b.type));
+const regiao = siteData?.region ?? 'São Paulo e Grande SP';
+
+const caracteristicasEsq = [
+  {
+    num: '01',
+    titulo: 'Alumínio e inox resistentes',
+    descricao: 'Estrutura pensada para áreas externas, sol intenso e contato frequente com água e umidade.',
+  },
+  {
+    num: '02',
+    titulo: 'Tela em poliéster com PVC',
+    descricao: 'Proteção UV, anticloro e antifungos, além de não absorver água.',
+  },
+  {
+    num: '03',
+    titulo: 'Remoção quando necessário',
+    descricao: 'Módulos práticos de encaixar e retirar em ocasiões pontuais sem danificar a área externa.',
+  },
+];
+
+const caracteristicasDir = [
+  {
+    num: '04',
+    titulo: 'Proteção emborrachada nas pontas superiores',
+    descricao: 'Evita machucar ou arranhar quem estiver manuseando na hora de abrir e fechar.',
+  },
+  {
+    num: '05',
+    titulo: 'Visibilidade contínua da piscina',
+    descricao: 'Tela e estrutura equilibradas para manter a área visível sem criar barreiras visuais pesadas.',
+  },
+  {
+    num: '06',
+    titulo: 'Projeto sob medida em SP',
+    descricao: `Medição e alinhamento adaptados ao formato da piscina e ao terreno em ${regiao}.`,
+  },
+];
+
+const metricas = [
+  { valor: '15+', rotulo: 'Anos de experiência' },
+  { valor: '9mil+', rotulo: 'Projetos realizados' },
+  { valor: '24h', rotulo: 'Retorno ágil' },
+  { valor: '98%', rotulo: 'Clientes satisfeitos' },
+];
+---
+
+<BaseLayout
+  title={siteData?.name ?? 'Cerca Segura — Proteção em Piscinas'}
+  description={siteData?.description ?? ''}
+>
+  <div class="cs-home" id="topo">
+    <section class="page-hero">
+      <img
+        src="/banner-cerca-segura.jpg"
+        alt="Cerca de proteção instalada ao redor de piscina em área externa"
+        class="page-hero-bg"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="page-hero-inner">
+        <p class="page-kicker page-kicker--hero">Proteção &amp; Arquitetura</p>
+        <h1 class="page-hero-title">Cerca para Piscina <em>sob medida</em> em SP</h1>
+        <p class="page-hero-sub">
+          Segurança contínua, durabilidade e acabamento discreto para residências,
+          casas de veraneio e condomínios em {regiao}, com estrutura concebida
+          para áreas externas.
+        </p>
+        <div class="page-hero-actions">
+          <a href="/contato" class="page-btn-primary">Solicitar orçamento</a>
+          <a href="/cerca-com-portao" class="page-btn-secondary">Ver cerca com portão</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-border-y" id="destaque">
+      <div class="page-wrap page-destaque-grid">
+        <div>
+          <p class="page-kicker">Precisão &amp; Discrição</p>
+          <h2 class="page-h2">Proteção sob medida para sua área de lazer</h2>
+          <p class="page-lead">
+            Instalação limpa, encaixe preciso e materiais selecionados para resistir à
+            exposição solar contínua e ao uso diário sem comprometer a harmonia do espaço.
+          </p>
+          <div class="page-destaque-links">
+            <a href="/contato" class="page-link">Solicitar avaliação →</a>
+            <a href="/acesso-entre-modulos" class="page-link page-link--muted">
+              Acesso entre módulos
+            </a>
+          </div>
+        </div>
+
+        <div class="page-media-frame">
+          <img
+            src="/images/cerca-para-piscina-em-sp.jpg"
+            alt="Cerca para piscina instalada com acabamento discreto e seguro"
+            loading="eager"
+            decoding="async"
+            class="page-photo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-border-b" id="caracteristicas">
+      <div class="page-wrap">
+        <div class="page-center-head">
+          <p class="page-kicker">Detalhes do produto</p>
+          <h2 class="page-h2">Características pensadas para o uso diário</h2>
+        </div>
+
+        <div class="page-produto-grid">
+          <ul class="page-feat-list page-feat-list--esq">
+            {caracteristicasEsq.map((item) => (
+              <li class="page-feat-item">
+                <span class="page-feat-num">{item.num}</span>
+                <h3>{item.titulo}</h3>
+                <p>{item.descricao}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div class="page-produto-quadro">
+            <img
+              src="/images/cerca-removivel-para-piscina.png"
+              alt="Cerca de piscina preta instalada ao redor da área de lazer"
+              loading="lazy"
+              decoding="async"
+              class="page-produto-img"
+            />
+          </div>
+
+          <ul class="page-feat-list page-feat-list--dir">
+            {caracteristicasDir.map((item) => (
+              <li class="page-feat-item">
+                <span class="page-feat-num">{item.num}</span>
+                <h3>{item.titulo}</h3>
+                <p>{item.descricao}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-metrics page-border-b" aria-label="Indicadores">
+      <div class="page-wrap page-metrics-grid">
+        {metricas.map((m) => (
+          <div class="page-metric">
+            <p class="page-metric-num">{m.valor}</p>
+            <p class="page-metric-label">{m.rotulo}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {blocks.length > 0 && (
+      <div class="page-dynamic">
+        <BlockRenderer blocks={blocks} pagina="index" />
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+  .cs-home {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --muted: #3f3f46;
+    --accent: #0c4a6e;
+    --line: rgba(24, 24, 27, 0.14);
+    background: var(--bg);
+    color: var(--ink);
+    width: 100%;
+  }
+
+  .page-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  .page-border-y {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .page-border-b {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .page-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px 0;
+  }
+
+  .page-kicker--hero {
+    color: #e0f2fe;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  .page-h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(34px, 4.2vw, 50px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .page-center-head {
+    max-width: 620px;
+    margin: 0 auto 36px auto;
+    text-align: center;
+  }
+
+  .page-hero {
+    position: relative;
+    min-height: 76svh;
+    max-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #18181b;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+  }
+
+  .page-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(9, 23, 42, 0.28) 0%,
+      rgba(9, 23, 42, 0.36) 72%,
+      rgba(250, 250, 248, 0.88) 100%
+    );
+  }
+
+  .page-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    padding: 124px 24px 48px 24px;
+    text-align: center;
+  }
+
+  .page-hero-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(42px, 5.5vw, 66px);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    color: #fafaf8;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45);
+    margin: 0 0 14px 0;
+  }
+
+  .page-hero-title em {
+    font-style: italic;
+    color: #e0f2fe;
+  }
+
+  .page-hero-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #ffffff;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.48);
+    max-width: 560px;
+    margin: 0 auto 24px auto;
+  }
+
+  .page-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .page-btn-primary,
+  .page-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 11px 24px;
+    border-radius: 999px;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .page-btn-primary {
+    background: #18181b;
+    color: #fafaf8;
+    border: 1px solid rgba(250, 250, 248, 0.2);
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .page-btn-primary:hover {
+    background: #27272a;
+    transform: translateY(-1px);
+  }
+
+  .page-btn-secondary {
+    background: rgba(250, 250, 248, 0.96);
+    border: 1px solid rgba(24, 24, 27, 0.18);
+    color: #18181b;
+  }
+
+  .page-btn-secondary:hover {
+    background: #ffffff;
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .page-section {
+    padding: 72px 0;
+  }
+
+  .page-destaque-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .page-lead {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--muted);
+    margin: 14px 0 22px 0;
+    max-width: 490px;
+  }
+
+  .page-destaque-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .page-link {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.34);
+    padding-bottom: 3px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .page-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .page-link--muted {
+    color: var(--muted);
+    border-bottom-color: rgba(63, 63, 70, 0.28);
+  }
+
+  .page-media-frame {
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px -20px rgba(24, 24, 27, 0.22);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .page-media-frame:hover {
+    border-color: rgba(12, 74, 110, 0.3);
+    box-shadow: 0 16px 32px -20px rgba(12, 74, 110, 0.22);
+  }
+
+  .page-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .page-produto-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .page-produto-quadro {
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px -20px rgba(24, 24, 27, 0.22);
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .page-produto-img {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 48vw, 440px);
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .page-feat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .page-feat-item {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .page-feat-num {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .page-feat-item h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 5px 0;
+  }
+
+  .page-feat-item p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .page-metrics {
+    padding: 48px 0;
+    background: var(--surface);
+  }
+
+  .page-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 0;
+  }
+
+  .page-metric {
+    text-align: center;
+    padding: 8px 18px;
+  }
+
+  .page-metric-num {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(40px, 4.6vw, 54px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--accent);
+    margin: 0 0 8px 0;
+  }
+
+  .page-metric-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .page-dynamic :global(.clean-blocks) {
+    padding-top: 48px;
+  }
+
+  @media (min-width: 768px) {
+    .page-metrics-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .page-metric + .page-metric {
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 880px) {
+    .page-destaque-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+    }
+  }
+
+  @media (min-width: 920px) {
+    .page-produto-grid {
+      grid-template-columns: 0.78fr 1.44fr 0.78fr;
+      gap: 28px;
+    }
+    .page-feat-list--esq {
+      text-align: right;
+    }
+    .page-feat-list--dir {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-section {
+      padding: 52px 0;
+    }
+    .page-hero-inner {
+      padding-top: 108px;
+    }
+    .page-dynamic :global(.clean-blocks) {
+      padding-top: 40px;
+    }
+  }
+</style>

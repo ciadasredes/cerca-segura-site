@@ -1,0 +1,75 @@
+---
+import siteData from '../data/siteConfig.json';
+
+interface Props {
+  pagina?: string;
+}
+
+const { pagina = '' } = Astro.props;
+
+const rawSlug =
+  pagina ||
+  Astro.url.pathname.replace(/^\/+|\/+$/g, '') ||
+  '';
+
+const labelsMap: Record<string, string> = {
+  'cerca-com-portao': 'Cerca com portão',
+  'acesso-entre-modulos': 'Acesso entre módulos',
+  'servicos': 'Serviços',
+  'sobre': 'Sobre',
+  'contato': 'Contato',
+};
+
+const formatSlug = (slug: string) => {
+  if (!slug || slug === 'index') return '';
+  if (labelsMap[slug]) return labelsMap[slug];
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+};
+
+const currentLabel = formatSlug(rawSlug);
+const homeLabel = siteData?.breadcrumbHome ?? 'Início';
+---
+
+{currentLabel && (
+  <nav class="cs-breadcrumb" aria-label="Caminho da página">
+    <a href="/" class="cs-breadcrumb__link">{homeLabel}</a>
+    <span class="cs-breadcrumb__current" aria-current="page">{currentLabel}</span>
+  </nav>
+)}
+
+<style>
+  .cs-breadcrumb {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .cs-breadcrumb__link {
+    color: #0c4a6e;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .cs-breadcrumb__link:hover {
+    color: #18181b;
+    border-bottom-color: #18181b;
+  }
+
+  .cs-breadcrumb__current {
+    color: #3f3f46;
+    font-weight: 500;
+    padding-left: 10px;
+    border-left: 1px solid rgba(24, 24, 27, 0.2);
+  }
+</style>

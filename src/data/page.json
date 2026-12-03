@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Sobre — Cerca Segura",
+    "description": "Referência em São Paulo na instalação de cercas removíveis para piscinas com materiais anticorrosivos e fixação precisa."
+  },
+  "blocks": [
+    {
+      "type": "sobre",
+      "props": {
+        "image": "/images/cerca-para-piscina-sp.jpeg",
+        "badge": "15+ anos de experiência",
+        "eyebrow": "Quem somos",
+        "title": "Proteção sob medida com acabamento de alto padrão",
+        "lead": "A Cerca Segura é referência em São Paulo na instalação de cercas removíveis para piscinas residenciais e condomínios. Trabalhamos com materiais anticorrosivos, fixação precisa e montagem limpa para oferecer máxima segurança com visual leve.",
+        "benefits": [
+          "Hastes 100% alumínio e ferragens em aço inox",
+          "Fixação firme no piso sem quebra-quebra desnecessário",
+          "Sistema removível com montagem limpa e prática",
+          "Atendimento técnico em São Paulo e região"
+        ],
+        "cta": {
+          "label": "Pedir cotação",
+          "href": "/contato"
+        }
+      }
+    },
+    {
+      "type": "numeros",
+      "props": {
+        "stats": [
+          { "value": "15+", "label": "Anos de experiência" },
+          { "value": "9mil+", "label": "Projetos executados" },
+          { "value": "24h", "label": "Resposta técnica rápida" },
+          { "value": "98%", "label": "Clientes satisfeitos" }
+        ]
+      }
+    },
+    {
+      "type": "comoFunciona",
+      "props": {
+        "eyebrow": "Como funciona",
+        "title": "Três etapas para sua instalação.",
+        "steps": [
+          { "n": "01", "title": "Levantamento", "text": "Envie as medidas ou agende uma avaliação técnica no local." },
+          { "n": "02", "title": "Projeto e cotação", "text": "Definimos piso, traçado e portões com orçamento claro e objetivo." },
+          { "n": "03", "title": "Instalação limpa", "text": "Fixação precisa, conferência final e entrega do espaço organizado." }
+        ]
+      }
+    }
+  ]
+}
+

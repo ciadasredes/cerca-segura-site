@@ -1,0 +1,91 @@
+{
+  "blocks": [
+    {
+      "type": "servicos",
+      "props": {
+        "eyebrow": "Serviços Especializados",
+        "title": "Soluções de proteção projetadas para residências e condomínios",
+        "items": [
+          {
+            "title": "Cerca Removível para Piscina",
+            "text": "Estrutura concebida para áreas externas sujeitas à exposição solar e à umidade, reunindo firmeza no uso contínuo e possibilidade de remoção prática quando necessário."
+          },
+          {
+            "title": "Portão com Travamento de Segurança",
+            "text": "Acesso cômodo para adultos e sistema de fechamento confiável, desenvolvido para contribuir na prevenção da passagem desacompanhada de crianças e animais."
+          },
+          {
+            "title": "Projeto e Medição Sob Medida",
+            "text": "Levantamento técnico no local, adaptação ao traçado da piscina, recorte de cantos e análise do piso para uma instalação precisa em São Paulo e região."
+          },
+          {
+            "title": "Remoção e Reinstalação Técnica",
+            "text": "Possibilidade de recolher ou retirar módulos em ocasiões específicas — como eventos ou intervenções pontuais — preservando a integridade do conjunto."
+          }
+        ],
+        "cta": {
+          "label": "Conheça a empresa",
+          "href": "/sobre"
+        }
+      }
+    },
+    {
+      "type": "comoFunciona",
+      "props": {
+        "eyebrow": "Metodologia",
+        "title": "Do diagnóstico inicial à entrega final",
+        "steps": [
+          {
+            "n": "01",
+            "title": "Levantamento e medição in loco",
+            "text": "Avaliamos o perímetro da piscina, o revestimento do piso ou deck e os acessos para definir um traçado preciso."
+          },
+          {
+            "n": "02",
+            "title": "Especificação e posicionamento",
+            "text": "Definimos em conjunto a localização do portão de segurança, o alinhamento dos módulos e os acabamentos adequados ao espaço."
+          },
+          {
+            "n": "03",
+            "title": "Instalação e conferência técnica",
+            "text": "Executamos a fixação com rigor de alinhamento e testamos os dispositivos de travamento antes da entrega."
+          }
+        ]
+      }
+    },
+    {
+      "type": "porqueEscolher",
+      "props": {
+        "eyebrow": "Critérios de Qualidade",
+        "title": "Segurança contínua com discrição arquitetônica",
+        "image": "/images/cerca-para-piscina-sp.jpeg",
+        "features": [
+          {
+            "title": "Integração estética com a envolvente",
+            "text": "Proporções equilibradas e encaixes discretos que protegem a área da piscina sem comprometer a harmonia do jardim ou da varanda."
+          },
+          {
+            "title": "Confiabilidade no uso cotidiano",
+            "text": "Componentes selecionados para resistência ao ambiente exterior, assegurando estabilidade e resposta consistente ao longo do tempo."
+          },
+          {
+            "title": "Acompanhamento direto em São Paulo e região",
+            "text": "Atendimento próximo e objetivo desde a proposta inicial até a instalação, em residências, casas de veraneio e condomínios."
+          }
+        ]
+      }
+    },
+    {
+      "type": "ctaContato",
+      "props": {
+        "eyebrow": "Atendimento e Propostas",
+        "title": "Solicite uma avaliação para o seu projeto",
+        "services": [
+          "Cerca Removível para Piscina",
+          "Portão com Travamento de Segurança",
+          "Projeto e Medição Sob Medida"
+        ]
+      }
+    }
+  ]
+}

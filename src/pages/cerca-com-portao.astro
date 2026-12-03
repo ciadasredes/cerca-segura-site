@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from '../blocks/BlockRenderer.astro';
+import pageData from '../data/pages/cerca-com-portao.json';
+import siteData from '../data/siteConfig.json';
+
+const nomeEmpresa = siteData?.name ?? 'Cerca Segura';
+const regiaoAtendimento = siteData?.region ?? 'São Paulo e Grande SP';
+const title =
+  pageData?.meta?.title ??
+  `Cerca com Portão — Acesso Prático para Piscina | ${nomeEmpresa}`;
+const description =
+  pageData?.meta?.description ??
+  `Conheça a cerca de proteção para piscina com portão de segurança e fechamento prático em ${regiaoAtendimento}.`;
+const blocks = Array.isArray(pageData?.blocks) ? pageData.blocks : [];
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="cs-page" id="topo">
+    <header class="cs-hero">
+      <div class="cs-wrap">
+        <p class="cs-eyebrow">Configuração com portão</p>
+        <h1 class="cs-h1">
+          Cerca <em>com portão</em>: passagem diária com travamento seguro.
+        </h1>
+        <p class="cs-lead">
+          Ideal para quem circula pela área da piscina com frequência e precisa de um ponto de
+          acesso definido, com abertura prática para adultos e trava pensada para o uso diário.
+        </p>
+        <div class="cs-actions">
+          <a href="#contato" class="cs-btn-dark">
+            Solicitar orçamento
+          </a>
+          <a href="/acesso-entre-modulos" class="cs-btn-outline">
+            Comparar com acesso entre módulos
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="cs-main">
+      <BlockRenderer blocks={blocks} pagina="cerca-com-portao" />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .cs-page {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --muted: #3f3f46;
+    --subtle: #52525b;
+    --accent: #0c4a6e;
+    --line: rgba(24, 24, 27, 0.14);
+    position: relative;
+    background-color: var(--bg);
+    color: var(--ink);
+    padding-bottom: 96px;
+    width: 100%;
+  }
+
+  .cs-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  .cs-hero {
+    padding: clamp(128px, 13vw, 168px) 0 56px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cs-eyebrow {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px 0;
+  }
+
+  .cs-h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(36px, 5.4vw, 62px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+    max-width: 780px;
+  }
+
+  .cs-h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .cs-lead {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin: 18px 0 28px 0;
+    max-width: 650px;
+  }
+
+  .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cs-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    background: #18181b;
+    color: #fafaf8;
+    text-decoration: none;
+    border: 1px solid rgba(24, 24, 27, 0.2);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 12px 24px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .cs-btn-dark:hover {
+    background: #27272a;
+    transform: translateY(-1px);
+  }
+
+  .cs-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    background: var(--surface);
+    border: 1px solid rgba(24, 24, 27, 0.22);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 12px 22px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .cs-btn-outline:hover {
+    background: #ffffff;
+    border-color: rgba(24, 24, 27, 0.42);
+    transform: translateY(-1px);
+  }
+
+  .cs-main {
+    width: 100%;
+  }
+
+  .cs-page :global(.clean-blocks) {
+    padding-top: 56px;
+  }
+
+  @media (max-width: 768px) {
+    .cs-hero {
+      padding: 112px 0 44px 0;
+    }
+
+    .cs-page :global(.clean-blocks) {
+      padding-top: 40px;
+    }
+  }
+</style>
+

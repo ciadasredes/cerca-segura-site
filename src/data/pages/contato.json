@@ -1,0 +1,66 @@
+
+{
+  "blocks": [
+    {
+      "type": "sobre",
+      "props": {
+        "eyebrow": "Sobre a Cerca Segura",
+        "title": "Segurança discreta para áreas de lazer",
+        "badge": "Sob medida",
+        "lead": "Projetamos e instalamos cercas de proteção para piscinas com foco em resistência ao tempo, travamento seguro e acabamento limpo.",
+        "image": "/images/cercado-para-piscina.jpg",
+        "benefits": [
+          "Fixação adequada a pisos frios, decks e pedras",
+          "Estrutura pensada para sol e uso contínuo",
+          "Instalação limpa com acabamento discreto"
+        ],
+        "cta": {
+          "label": "Falar com a equipe",
+          "href": "/contato"
+        }
+      }
+    },
+    {
+      "type": "servicos",
+      "props": {
+        "eyebrow": "Soluções",
+        "title": "O que entregamos em cada projeto",
+        "items": [
+          {
+            "title": "Cerca para piscina sob medida",
+            "text": "Adaptação ao formato da área de lazer e ao tipo de piso existente."
+          },
+          {
+            "title": "Portão com fechamento seguro",
+            "text": "Acesso prático para adultos com travamento pensado para o dia a dia."
+          },
+          {
+            "title": "Medição e avaliação técnica",
+            "text": "Levantamento de medidas e análise do piso antes da execução."
+          },
+          {
+            "title": "Manutenção e ajustes",
+            "text": "Revisão de encaixes, componentes e alinhamento quando necessário."
+          }
+        ],
+        "cta": {
+          "label": "Ver todos os serviços",
+          "href": "/servicos"
+        }
+      }
+    },
+    {
+      "type": "ctaContato",
+      "props": {
+        "eyebrow": "Orçamento",
+        "title": "Solicite sua avaliação",
+        "services": [
+          "Cerca para piscina",
+          "Portão de segurança",
+          "São Paulo e região"
+        ]
+      }
+    }
+  ]
+}
+
