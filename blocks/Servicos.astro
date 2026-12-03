@@ -1,0 +1,31 @@
+---
+interface Item { title: string; text: string; }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  items?: Item[];
+  cta?: { label: string; href: string };
+}
+const { eyebrow, title, items = [], cta } = Astro.props;
+---
+<section class="section bg-soft">
+  <div class="container-x">
+    <div class="max-w-2xl mb-10">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2 class="text-3xl md:text-4xl">{title}</h2>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
+      {items.map((item) => (
+        <div class="card p-6">
+          <h3 class="text-lg font-semibold">{item.title}</h3>
+          <p class="mt-2 text-sm text-ink-muted">{item.text}</p>
+        </div>
+      ))}
+    </div>
+    {cta && (
+      <div class="mt-8">
+        <a href={cta.href} class="btn-accent">{cta.label}</a>
+      </div>
+    )}
+  </div>
+</section>

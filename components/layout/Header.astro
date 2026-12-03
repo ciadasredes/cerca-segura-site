@@ -1,0 +1,693 @@
+---
+import siteData from '../../data/siteConfig.json';
+
+interface NavSubItem {
+  label: string;
+  href: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+  children?: NavSubItem[];
+  subItems?: NavSubItem[];
+}
+
+const brandName = siteData?.name ?? 'Cerca Segura';
+const logoSrc = siteData?.logo || '/images/logo.png';
+const currentPath = Astro.url.pathname;
+
+const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+const isHomePage = normalizedPath === '/' || normalizedPath === '/index.html';
+
+const defaultServicosSubmenu: NavSubItem[] = [
+  { label: 'Cerca com Portão', href: '/cerca-com-portao' },
+  { label: 'Acesso entre os Módulos', href: '/acesso-entre-modulos' },
+  { label: 'Todos os Serviços', href: '/servicos' },
+];
+
+const rawNavItems: NavItem[] =
+  Array.isArray(siteData?.nav) && siteData.nav.length > 0
+    ? siteData.nav
+    : [
+        { label: 'Início', href: '/' },
+        { label: 'Serviços', href: '/servicos', children: defaultServicosSubmenu },
+        { label: 'Sobre', href: '/sobre' },
+        { label: 'Contato', href: '/contato' },
+      ];
+
+const navItems = rawNavItems.map((item) => {
+  const isServicosItem =
+    item.href === '/servicos' ||
+    item.label.toLowerCase().includes('servi');
+  const configuredChildren = item.children ?? item.subItems;
+  const resolvedChildren =
+    Array.isArray(configuredChildren) && configuredChildren.length > 0
+      ? configuredChildren
+      : isServicosItem
+        ? defaultServicosSubmenu
+        : undefined;
+
+  return {
+    ...item,
+    resolvedChildren,
+  };
+});
+
+const ctaLabel = siteData?.cta?.label ?? 'Solicitar orçamento';
+const ctaHref = siteData?.cta?.href ?? '/contato';
+---
+
+<header class:list={['cs-header', { 'cs-header--solid': !isHomePage }]} data-header>
+  <div class="cs-header__inner">
+    <a href="/" class="cs-logo" aria-label={`${brandName} — Página inicial`}>
+      <img
+        src={logoSrc}
+        alt={brandName}
+        class="cs-logo__img"
+        width="180"
+        height="76"
+      />
+      <span class="cs-logo__fallback" aria-hidden="true">
+        <span class="cs-logo__title">{brandName}</span>
+        <span class="cs-logo__sub">São Paulo &amp; Região</span>
+      </span>
+    </a>
+
+    <nav class="cs-nav" aria-label="Navegação principal">
+      <ul class="cs-nav__list">
+        {navItems.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? normalizedPath === '/'
+              : normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`);
+          const hasSubmenu = Array.isArray(item.resolvedChildren) && item.resolvedChildren.length > 0;
+
+          if (!hasSubmenu) {
+            return (
+              <li class="cs-nav__item">
+                <a
+                  href={item.href}
+                  class:list={['cs-nav__link', { 'is-active': isActive }]}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          }
+
+          return (
+            <li class="cs-nav__item cs-nav__item--has-sub" data-desktop-dropdown>
+              <div class="cs-nav__trigger-wrap">
+                <a
+                  href={item.href}
+                  class:list={['cs-nav__link', { 'is-active': isActive }]}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+                <button
+                  type="button"
+                  class="cs-sub-toggle"
+                  aria-label={`Abrir submenu de ${item.label}`}
+                  aria-expanded="false"
+                  data-dropdown-toggle
+                >
+                  <span class="cs-chevron" aria-hidden="true">⌄</span>
+                </button>
+              </div>
+
+              <div class="cs-dropdown" data-dropdown-panel>
+                <ul class="cs-dropdown__list">
+                  {item.resolvedChildren!.map((sub) => (
+                    <li>
+                      <a href={sub.href} class="cs-dropdown__link" data-dropdown-link>
+                        {sub.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <a href={ctaHref} class="cs-cta">
+        {ctaLabel}
+      </a>
+
+      <button
+        type="button"
+        class="cs-burger"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="cs-mobile-drawer"
+        data-menu-toggle
+      >
+        <span class="cs-burger__line"></span>
+        <span class="cs-burger__line"></span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="cs-mobile" id="cs-mobile-drawer" data-mobile-menu hidden>
+    <div class="cs-mobile__inner">
+      <ul class="cs-mobile__list">
+        {navItems.map((item, idx) => {
+          const hasSubmenu = Array.isArray(item.resolvedChildren) && item.resolvedChildren.length > 0;
+
+          if (!hasSubmenu) {
+            return (
+              <li class="cs-mobile__item">
+                <a href={item.href} class="cs-mobile__link" data-mobile-link>
+                  {item.label}
+                </a>
+              </li>
+            );
+          }
+
+          const subId = `cs-mobile-sub-${idx}`;
+
+          return (
+            <li class="cs-mobile__item cs-mobile__item--has-sub">
+              <div class="cs-mobile__row">
+                <a href={item.href} class="cs-mobile__link cs-mobile__link--grow" data-mobile-link>
+                  {item.label}
+                </a>
+                <button
+                  type="button"
+                  class="cs-mobile-sub-btn"
+                  aria-label={`Expandir submenus de ${item.label}`}
+                  aria-expanded="false"
+                  aria-controls={subId}
+                  data-mobile-sub-toggle
+                >
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+
+              <ul class="cs-mobile-sub" id={subId} data-mobile-sub-list hidden>
+                {item.resolvedChildren!.map((sub) => (
+                  <li>
+                    <a href={sub.href} class="cs-mobile-sub__link" data-mobile-link>
+                      {sub.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
+
+      <a href={ctaHref} class="cs-cta cs-cta--full" data-mobile-link>
+        {ctaLabel}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.querySelector('[data-menu-toggle]');
+  const mobileMenu = document.querySelector('[data-mobile-menu]');
+  const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+  const logoImg = document.querySelector('.cs-logo__img');
+  const desktopDropdowns = document.querySelectorAll('[data-desktop-dropdown]');
+  const mobileSubToggles = document.querySelectorAll('[data-mobile-sub-toggle]');
+
+  if (logoImg instanceof HTMLImageElement) {
+    const showFallback = () => {
+      logoImg.style.display = 'none';
+      const fallback = document.querySelector('.cs-logo__fallback');
+      if (fallback instanceof HTMLElement) {
+        fallback.style.display = 'inline-flex';
+      }
+    };
+
+    logoImg.addEventListener('error', showFallback);
+    if (logoImg.complete && logoImg.naturalWidth === 0) {
+      showFallback();
+    }
+  }
+
+  desktopDropdowns.forEach((dropdown) => {
+    const btn = dropdown.querySelector('[data-dropdown-toggle]');
+    const panel = dropdown.querySelector('[data-dropdown-panel]');
+    const links = dropdown.querySelectorAll('[data-dropdown-link]');
+
+    if (!btn || !panel) return;
+
+    const setOpen = (open: boolean) => {
+      dropdown.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const nextState = !dropdown.classList.contains('is-open');
+      desktopDropdowns.forEach((other) => {
+        if (other !== dropdown) {
+          other.classList.remove('is-open');
+          other.querySelector('[data-dropdown-toggle]')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      setOpen(nextState);
+    });
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    dropdown.addEventListener('keydown', (e: Event) => {
+      if (e instanceof KeyboardEvent && e.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    desktopDropdowns.forEach((dropdown) => {
+      if (target instanceof Node && !dropdown.contains(target)) {
+        dropdown.classList.remove('is-open');
+        dropdown.querySelector('[data-dropdown-toggle]')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  if (toggleBtn && mobileMenu) {
+    const setMenuState = (open: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        mobileMenu.removeAttribute('hidden');
+      } else {
+        mobileMenu.setAttribute('hidden', '');
+      }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenuState(!isExpanded);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+  }
+
+  mobileSubToggles.forEach((subBtn) => {
+    const controlsId = subBtn.getAttribute('aria-controls');
+    const subList = controlsId ? document.getElementById(controlsId) : null;
+    if (!subList) return;
+
+    subBtn.addEventListener('click', () => {
+      const isExpanded = subBtn.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !isExpanded;
+      subBtn.setAttribute('aria-expanded', String(nextExpanded));
+      const sign = subBtn.querySelector('span');
+      if (sign) sign.textContent = nextExpanded ? '−' : '+';
+      if (nextExpanded) {
+        subList.removeAttribute('hidden');
+      } else {
+        subList.setAttribute('hidden', '');
+      }
+    });
+  });
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+  .cs-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: linear-gradient(180deg, rgba(7, 26, 48, 0.72) 0%, rgba(7, 26, 48, 0) 100%);
+  }
+
+  .cs-header--solid {
+    position: relative;
+    background: #071a30;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 28px -12px rgba(4, 15, 29, 0.55);
+  }
+
+  .cs-header__inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .cs-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .cs-logo__img {
+    height: 64px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+
+  @media (min-width: 860px) {
+    .cs-logo__img {
+      height: 76px;
+    }
+  }
+
+  .cs-logo:hover .cs-logo__img {
+    transform: scale(1.02);
+  }
+
+  .cs-logo__fallback {
+    display: none;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .cs-logo__title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .cs-logo__sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #facc15;
+    margin-top: 2px;
+  }
+
+  .cs-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .cs-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    align-items: center;
+    gap: 30px;
+  }
+
+  @media (min-width: 820px) {
+    .cs-nav__list {
+      display: flex;
+    }
+  }
+
+  .cs-nav__item {
+    position: relative;
+  }
+
+  .cs-nav__trigger-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .cs-nav__link {
+    position: relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+  }
+
+  .cs-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: #facc15;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease;
+  }
+
+  .cs-nav__link:hover,
+  .cs-nav__link.is-active {
+    color: #ffffff;
+  }
+
+  .cs-nav__link:hover::after,
+  .cs-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .cs-sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .cs-sub-toggle:hover {
+    color: #facc15;
+  }
+
+  .cs-chevron {
+    display: inline-block;
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  .cs-nav__item--has-sub:hover .cs-chevron,
+  .cs-nav__item--has-sub.is-open .cs-chevron {
+    transform: rotate(180deg);
+  }
+
+  .cs-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 250px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(7, 26, 48, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    transform: translateY(4px);
+    z-index: 70;
+  }
+
+  .cs-nav__item--has-sub:hover .cs-dropdown,
+  .cs-nav__item--has-sub:focus-within .cs-dropdown,
+  .cs-nav__item--has-sub.is-open .cs-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .cs-dropdown__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cs-dropdown__link {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .cs-dropdown__link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #facc15;
+  }
+
+  .cs-cta {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+    color: #071a30;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 999px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .cs-cta {
+      display: inline-flex;
+    }
+  }
+
+  .cs-cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  .cs-cta--full {
+    display: inline-flex;
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .cs-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 42px;
+    height: 42px;
+    padding: 0 9px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(7, 26, 48, 0.5);
+    cursor: pointer;
+  }
+
+  @media (min-width: 820px) {
+    .cs-burger {
+      display: none;
+    }
+  }
+
+  .cs-burger__line {
+    display: block;
+    width: 100%;
+    height: 1.75px;
+    background: #ffffff;
+    border-radius: 999px;
+  }
+
+  .cs-mobile {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(7, 26, 48, 0.96);
+    backdrop-filter: blur(12px);
+  }
+
+  .cs-mobile__inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cs-mobile__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cs-mobile__item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .cs-mobile__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cs-mobile__link {
+    display: block;
+    padding: 11px 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+    text-decoration: none;
+  }
+
+  .cs-mobile__link--grow {
+    flex: 1;
+  }
+
+  .cs-mobile__link:hover {
+    color: #facc15;
+  }
+
+  .cs-mobile-sub-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #facc15;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .cs-mobile-sub {
+    list-style: none;
+    margin: 0 0 10px 0;
+    padding: 4px 0 6px 14px;
+    border-left: 1.5px solid rgba(250, 204, 21, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cs-mobile-sub__link {
+    display: block;
+    padding: 7px 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: rgba(224, 242, 254, 0.85);
+    text-decoration: none;
+  }
+
+  .cs-mobile-sub__link:hover {
+    color: #facc15;
+  }
+</style>
