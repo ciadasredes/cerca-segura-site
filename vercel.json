@@ -1,0 +1,12 @@
+{
+  "git": {
+    "deploymentEnabled": false
+  },
+  "redirects": [
+    {
+      "source": "/blog/:slug*",
+      "destination": "/:slug*",
+      "permanent": true
+    }
+  ]
+}
