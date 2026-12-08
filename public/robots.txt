@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://encanador.vercel.app/sitemap-index.xml
+Sitemap: https://www.cercasegura.com.br/sitemap.xml
