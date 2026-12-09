@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cercasegura.com.br/sitemap-index.xml
