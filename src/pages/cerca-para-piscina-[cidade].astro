@@ -24,7 +24,7 @@ const { cidadeData } = Astro.props as { cidadeData: CidadeItem };
 
 const nomeCidade = cidadeData.nome;
 const regiao = cidadeData.regiao ?? `${nomeCidade} e região`;
-const imgSrc = cidadeData.imagem ?? '/images/cercado-para-piscina-litoral-sp.jpg';
+const imgSrc = cidadeData.imagem ?? '/images/cercado-para-piscina-litoral-sp.webp';
 const leadText =
   cidadeData.destaque ??
   `Instalação de cerca removível para piscina em ${regiao}, com medição sob medida, materiais resistentes e acabamento discreto.`;
@@ -263,7 +263,7 @@ const servicosCidade = [
             <div class="lg:col-span-4">
               <div class="overflow-hidden rounded-2xl border border-zinc-900/15 bg-white p-2 shadow-sm">
                 <img
-                  src="/images/cerca-removivel-para-piscina.png"
+                  src="/images/cerca-removivel-para-piscina.webp"
                   alt="Cerca de piscina preta instalada ao redor da área de lazer"
                   class="h-64 w-full rounded-xl object-cover sm:h-72"
                   loading="lazy"
