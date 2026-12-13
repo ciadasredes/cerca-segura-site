@@ -14,7 +14,7 @@ interface NavItem {
 }
 
 const brandName = siteData?.name ?? 'Cerca Segura';
-const logoSrc = siteData?.logo || '/images/logo.png';
+const logoSrc = siteData?.logo || '/images/logo.webp';
 const currentPath = Astro.url.pathname;
 
 const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
