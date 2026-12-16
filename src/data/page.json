@@ -13,10 +13,10 @@
         "title": "Especialistas em cercas removíveis para piscina com acabamento de alto padrão",
         "lead": "Com mais de 15 anos de atuação e mais de 9 mil projetos entregues em residências, sítios e condomínios de São Paulo e Grande SP, a Cerca Segura une rigor técnico em segurança aquática a uma montagem limpa e discreta. Nosso foco é oferecer proteção real contra acidentes infantis e com animais domésticos, respeitando a arquitetura do seu espaço.",
         "benefits": [
-          "Hastes 100% alumínio e ferragens em aço inox",
-          "Fixação firme no piso sem quebra-quebra desnecessário",
-          "Sistema removível com montagem limpa e prática",
-          "Atendimento técnico em São Paulo e região"
+          "Hastes 100% alumínio e parafusos em aço inox de alta durabilidade",
+          "Furação técnica no piso sem quebra-quebra ou trincas em pedras naturais",
+          "Sistema removível modular com encaixe firme e travas de segurança",
+          "Atendimento técnico próprio, garantia de instalação e suporte em São Paulo e região"
         ],
         "cta": {
           "label": "Pedir cotação",
@@ -41,9 +41,9 @@
         "eyebrow": "Como funciona",
         "title": "Três etapas para sua instalação.",
         "steps": [
-          { "n": "01", "title": "Levantamento", "text": "Envie as medidas ou agende uma avaliação técnica no local." },
-          { "n": "02", "title": "Projeto e cotação", "text": "Definimos piso, traçado e portões com orçamento claro e objetivo." },
-          { "n": "03", "title": "Instalação limpa", "text": "Fixação precisa, conferência final e entrega do espaço organizado." }
+          { "n": "01", "title": "Levantamento", "text": "Envie fotos e medidas aproximadas da piscina ou agende uma avaliação técnica no local para análise do traçado e do tipo de piso.." },
+          { "n": "02", "title": "Projeto e cotação", "text": "Definimos a altura ideal, a posição estratégica do portão com trava de segurança e os pontos de ancoragem, enviando um orçamento claro e sem surpresas.." },
+          { "n": "03", "title": "Instalação limpa", "text": "Perfuração precisa com brocas adequadas ao seu revestimento, tensionamento uniforme das telas, conferência das travas de segurança e entrega da área de lazer totalmente organizada.." }
         ]
       }
     }
